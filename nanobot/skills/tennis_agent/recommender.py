@@ -41,7 +41,7 @@ class TennisRecommender:
     
     def __init__(self):
         self.court_finder = CourtFinder()
-        self.weather_checker = WeatherChecker()
+        self.weather = WeatherChecker()  # 重命名为 weather 以匹配测试
         self.calendar = CalendarCoordinator()
         self.calendar.load_default_team()
     
@@ -159,7 +159,7 @@ class TennisRecommender:
             return []
         
         # 2. 获取天气
-        weather_forecasts = self.weather_checker.get_forecast(days=7)
+        weather_forecasts = self.weather.get_forecast(days=7)
         date_weather = {f.datetime.hour: f for f in weather_forecasts 
                        if f.datetime.date() == date.date()}
         
